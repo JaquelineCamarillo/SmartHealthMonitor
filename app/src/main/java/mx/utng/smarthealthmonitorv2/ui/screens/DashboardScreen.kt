@@ -119,7 +119,7 @@ fun DashboardScreen(
                     FilaHistorial(lectura = lectura)
                 }
 
-                // ⭐ Botón simulador DEBUG
+
                 item {
                     if (BuildConfig.DEBUG) {
                         OutlinedButton(
