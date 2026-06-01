@@ -21,4 +21,6 @@ object MockData {
     )
     var fcActual = 78
     var pasosActual = 4250
+
+    var spo2Actual = 98
 }
