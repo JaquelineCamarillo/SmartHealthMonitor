@@ -124,9 +124,9 @@ fun DashboardScreen(
                     if (BuildConfig.DEBUG) {
                         OutlinedButton(
                             onClick = {
-                                SmartHealthRepository.actualizarFC((60..110).random())
+                                val fcSimulado = (60..110).random()
+                                SmartHealthRepository.actualizarFC(fcSimulado)
                                 SmartHealthRepository.actualizarPasos((3000..8000).random())
-                                SmartHealthRepository.actualizarSpO2((94..100).random())
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) {
