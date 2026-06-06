@@ -1,5 +1,5 @@
 // data/WearListenerService.kt
-package mx.utng.smarthealthmonitor.data
+package mx.utng.smarthealthmonitorv2.data
 
 import android.util.Log
 import com.google.android.gms.wearable.MessageEvent
