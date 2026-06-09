@@ -34,10 +34,12 @@ fun DashboardScreen(
     val spo2      by viewModel.spo2.collectAsState()
     val historial by viewModel.historial.collectAsState()
 
+    // Estado diálogo y Snackbar
     var mostrarAlerta by remember { mutableStateOf(false) }
     val snackbarHost  = remember { SnackbarHostState() }
     val scope         = rememberCoroutineScope()
 
+    // Diálogo condicional
     if (mostrarAlerta) {
         AlertaScreen(
             fc          = fc,
@@ -82,10 +84,11 @@ fun DashboardScreen(
             }
         ) { paddingValues ->
             LazyColumn(
-                modifier            = Modifier.fillMaxSize().padding(paddingValues),
-                contentPadding      = PaddingValues(16.dp),
+                modifier       = Modifier.fillMaxSize().padding(paddingValues),
+                contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                // Tarjeta FC
                 item {
                     TarjetaDato(
                         valor      = "$fc",
@@ -95,6 +98,7 @@ fun DashboardScreen(
                         icono      = Icons.Default.Favorite
                     )
                 }
+                // Tarjeta Pasos
                 item {
                     TarjetaDato(
                         valor      = "%,d".format(pasos),
@@ -104,6 +108,7 @@ fun DashboardScreen(
                         icono      = Icons.Default.DirectionsWalk
                     )
                 }
+                // Tarjeta SpO2
                 item {
                     TarjetaDato(
                         valor      = "$spo2",
@@ -113,19 +118,22 @@ fun DashboardScreen(
                         icono      = Icons.Default.MonitorHeart
                     )
                 }
+                // Encabezado historial
                 item {
                     Row(
-                        modifier              = Modifier.fillMaxWidth(),
+                        modifier            = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment     = Alignment.CenterVertically
+                        verticalAlignment   = Alignment.CenterVertically
                     ) {
                         Text("Historial reciente", style = MaterialTheme.typography.titleMedium)
                         TextButton(onClick = onHistorialClick) { Text("Ver todo") }
                     }
                 }
+                // Lista historial
                 items(historial, key = { it.id }) { lectura ->
                     FilaHistorial(lectura = lectura)
                 }
+                // Botón simulador DEBUG
                 item {
                     if (BuildConfig.DEBUG) {
                         OutlinedButton(
