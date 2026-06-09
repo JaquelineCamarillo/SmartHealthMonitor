@@ -4,19 +4,18 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.DirectionsWalk
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.MonitorHeart
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import kotlinx.coroutines.launch
 import mx.utng.smarthealthmonitorv2.BuildConfig
 import mx.utng.smarthealthmonitorv2.data.SmartHealthRepository
 import mx.utng.smarthealthmonitorv2.ui.components.FilaHistorial
@@ -28,44 +27,64 @@ import mx.utng.smarthealthmonitorv2.ui.viewmodel.DashboardViewModel
 @Composable
 fun DashboardScreen(
     onHistorialClick: () -> Unit = {},
-    onAlertClick: () -> Unit = {},
     viewModel: DashboardViewModel = viewModel()
 ) {
-    val fc       by viewModel.fc.collectAsState()
-    val pasos    by viewModel.pasos.collectAsState()
-    val spo2     by viewModel.spo2.collectAsState()
-    val historial = viewModel.historial
+    val fc        by viewModel.fc.collectAsState()
+    val pasos     by viewModel.pasos.collectAsState()
+    val spo2      by viewModel.spo2.collectAsState()
+    val historial by viewModel.historial.collectAsState()
+
+    // Estado diálogo y Snackbar
+    var mostrarAlerta by remember { mutableStateOf(false) }
+    val snackbarHost  = remember { SnackbarHostState() }
+    val scope         = rememberCoroutineScope()
+
+    // Diálogo condicional
+    if (mostrarAlerta) {
+        AlertaScreen(
+            fc          = fc,
+            onDismiss   = { mostrarAlerta = false },
+            onConfirmar = {
+                mostrarAlerta = false
+                scope.launch {
+                    snackbarHost.showSnackbar(
+                        message  = "✅ Alerta enviada a tus contactos de emergencia",
+                        duration = SnackbarDuration.Long
+                    )
+                }
+            }
+        )
+    }
 
     SmartHealthMonitorV2Theme {
         Scaffold(
+            snackbarHost = { SnackbarHost(hostState = snackbarHost) },
             topBar = {
                 TopAppBar(
                     title = {
                         Text("SmartHealth", style = MaterialTheme.typography.titleLarge)
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primary,
+                        containerColor    = MaterialTheme.colorScheme.primary,
                         titleContentColor = MaterialTheme.colorScheme.onPrimary
                     )
                 )
             },
             floatingActionButton = {
                 FloatingActionButton(
-                    onClick = onAlertClick,
+                    onClick        = { mostrarAlerta = true },
                     containerColor = MaterialTheme.colorScheme.error
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Warning,
+                        imageVector        = Icons.Default.Warning,
                         contentDescription = "Enviar alerta de emergencia",
-                        tint = MaterialTheme.colorScheme.onError
+                        tint               = MaterialTheme.colorScheme.onError
                     )
                 }
             }
         ) { paddingValues ->
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
+                modifier       = Modifier.fillMaxSize().padding(paddingValues),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -79,7 +98,6 @@ fun DashboardScreen(
                         icono      = Icons.Default.Favorite
                     )
                 }
-
                 // Tarjeta Pasos
                 item {
                     TarjetaDato(
@@ -90,8 +108,7 @@ fun DashboardScreen(
                         icono      = Icons.Default.DirectionsWalk
                     )
                 }
-
-                // ⭐ Tarjeta SpO2
+                // Tarjeta SpO2
                 item {
                     TarjetaDato(
                         valor      = "$spo2",
@@ -101,19 +118,17 @@ fun DashboardScreen(
                         icono      = Icons.Default.MonitorHeart
                     )
                 }
-
                 // Encabezado historial
                 item {
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier            = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment   = Alignment.CenterVertically
                     ) {
                         Text("Historial reciente", style = MaterialTheme.typography.titleMedium)
                         TextButton(onClick = onHistorialClick) { Text("Ver todo") }
                     }
                 }
-
                 // Lista historial
                 items(historial, key = { it.id }) { lectura ->
                     FilaHistorial(lectura = lectura)
@@ -141,7 +156,8 @@ fun DashboardScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true, name = "Dashboard - Light", showSystemUi = true, device = "id:pixel_6")
-@Preview(showBackground = true, name = "Dashboard - Dark", uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Preview(showBackground = true, name = "Dashboard - Dark",
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun DashboardScreenPreview() {
     SmartHealthMonitorV2Theme { DashboardScreen() }

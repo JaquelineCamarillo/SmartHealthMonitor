@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 
 rootProject.name = "SmartHealthMonitorV2"
 include(":app")
- 
+include(":wear")
+include(":wear2")
+include(":wear3")
