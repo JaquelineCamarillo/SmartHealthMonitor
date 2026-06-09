@@ -5,6 +5,10 @@ import android.util.Log
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.WearableListenerService
 import mx.utng.smarthealthmonitorv2.data.SmartHealthRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
 class WearListenerService : WearableListenerService() {
 
     companion object {
@@ -17,14 +21,16 @@ class WearListenerService : WearableListenerService() {
     }
 
     override fun onMessageReceived(messageEvent: MessageEvent) {
-        val data   = String(messageEvent.data)
-        val path   = messageEvent.path
+        val data = String(messageEvent.data)
+        val path = messageEvent.path
         Log.d(TAG, "Mensaje recibido: path=$path, data=$data")
 
         when (path) {
             PATH_FC -> {
                 val bpm = data.toIntOrNull() ?: return
-                SmartHealthRepository.actualizarFC(bpm)
+                CoroutineScope(Dispatchers.IO).launch {
+                    SmartHealthRepository.actualizarFC(bpm)
+                }
             }
             PATH_PASOS -> {
                 val pasos = data.toIntOrNull() ?: return

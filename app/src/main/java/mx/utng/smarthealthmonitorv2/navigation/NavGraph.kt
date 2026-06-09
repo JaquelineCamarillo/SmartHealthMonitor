@@ -1,6 +1,4 @@
-//NAVGRAPH.KT
 package mx.utng.smarthealthmonitorv2.navigation
-
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,18 +12,17 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import mx.utng.smarthealthmonitorv2.ui.screens.DashboardScreen
 import mx.utng.smarthealthmonitorv2.ui.screens.LoginScreen
-import mx.utng.smarthealthmonitorv2.ui.theme.SmartHealthMonitorV2Theme
-import androidx.compose.material3.ExperimentalMaterial3Api
+import mx.utng.smarthealthmonitorv2.ui.screens.DashboardScreen
 import mx.utng.smarthealthmonitorv2.ui.screens.HistorialScreen
+import mx.utng.smarthealthmonitorv2.ui.theme.SmartHealthMonitorV2Theme
 
 @Composable
 fun SmartHealthNavGraph() {
     val navController = rememberNavController()
 
     NavHost(
-        navController = navController,
+        navController    = navController,
         startDestination = Screen.Login.route
     ) {
         composable(Screen.Login.route) {
@@ -39,8 +36,7 @@ fun SmartHealthNavGraph() {
         }
         composable(Screen.Dashboard.route) {
             DashboardScreen(
-                onHistorialClick = { navController.navigate(Screen.Historial.route) },
-                onAlertClick = { navController.navigate(Screen.Alerta.route) }
+                onHistorialClick = { navController.navigate(Screen.Historial.route) }
             )
         }
         composable(Screen.Historial.route) {
@@ -56,6 +52,7 @@ fun SmartHealthNavGraph() {
         }
     }
 }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantallaEnConstruccion(titulo: String, onBack: () -> Unit) {
@@ -66,7 +63,10 @@ fun PantallaEnConstruccion(titulo: String, onBack: () -> Unit) {
                     title = { Text(titulo) },
                     navigationIcon = {
                         IconButton(onClick = onBack) {
-                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Regresar")
+                            Icon(
+                                Icons.AutoMirrored.Filled.ArrowBack,
+                                contentDescription = "Regresar"
+                            )
                         }
                     }
                 )
@@ -76,7 +76,8 @@ fun PantallaEnConstruccion(titulo: String, onBack: () -> Unit) {
                 Modifier.fillMaxSize().padding(pad),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Próximamente: $titulo", style = MaterialTheme.typography.titleMedium)
+                Text("Próximamente: $titulo",
+                    style = MaterialTheme.typography.titleMedium)
             }
         }
     }
