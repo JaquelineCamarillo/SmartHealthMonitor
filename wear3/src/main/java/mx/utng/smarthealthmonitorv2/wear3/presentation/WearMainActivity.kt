@@ -11,10 +11,8 @@ class WearMainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             SmartHealthWearTheme {
-                // TODO Ej.02: reemplazar con WearNavGraph
-                WearDashboardScreen()
+                SmartHealthWearNavGraph()
             }
         }
     }
 }
-

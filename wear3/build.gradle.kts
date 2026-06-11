@@ -43,6 +43,9 @@ android {
 }
 
 dependencies {
+
+    implementation("androidx.compose.material:material-icons-core:1.6.0")
+    implementation("androidx.compose.material:material-icons-extended:1.6.0")
     // Splash Screen (obligatorio para Wear OS)
     implementation("androidx.core:core-splashscreen:1.0.1")
 
