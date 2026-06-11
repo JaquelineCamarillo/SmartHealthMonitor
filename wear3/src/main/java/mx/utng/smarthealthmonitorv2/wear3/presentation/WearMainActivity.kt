@@ -18,6 +18,3 @@ class WearMainActivity : ComponentActivity() {
     }
 }
 
-private fun WearMainActivity.WearDashboardScreen() {
-    TODO("Not yet implemented")
-}
